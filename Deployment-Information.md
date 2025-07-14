@@ -9,11 +9,11 @@ This page documents how the IntelliMock application is deployed across its three
 
 <img width="1436" alt="image" src="https://github.com/user-attachments/assets/0a72f177-ddaa-4a40-8ab2-877de3af2301" />
 
-I chose Netlify for frontend hosting due to its free tier plan, which suited the project’s limited resource requirements. It also provides fast static hosting, easy CLI-based deployment, and instant preview URLs.
+Netlify was chosen for frontend hosting due to its free tier plan, which suited the project’s limited resource requirements. It also provides fast static hosting, easy CLI-based deployment, and instant preview URLs.
 
 <img width="697" alt="image" src="https://github.com/user-attachments/assets/64bcd2a1-15bf-46ef-875e-7561afb0fe0c" />
 
-I used the Netlify CLI to manually deploy the site. I opted for manual deployment using the CLI. This means we have to rebuild and redeploy manually whenever the frontend is updated.
+Netlify CLI was used to manually deploy the site. I opted for manual deployment using the CLI. This means we have to rebuild and redeploy manually whenever the frontend is updated (auto CI/CD and main branch integration was not available).
 
 to deploy a new build for the frontend:
 
@@ -33,7 +33,7 @@ to deploy a new build for the frontend:
 
 <img width="1438" alt="image" src="https://github.com/user-attachments/assets/2c62403d-7d0d-47ac-b271-5502a227a37b" />
 
-We chose Render for backend hosting due to its free tier plan, much like Netlify. However, unlike Netlify, Render allows CI/CD integration even with private GitHub repositories. Once linked, it automatically detects changes pushed to the main branch and triggers a rebuild and redeploy, removing the need for any manual deployment configuration. Since our backend is built with Spring Boot (Java), Render did not offer a built-in Java environment like it does for Node.js or Python. Thus, we leveraged Render’s Docker support by writing a custom Dockerfile which performs a multi-stage build: it first compiles the application using Maven, then runs the .jar in a OpenJDK 17 environment and sets up basic runtime environment variables.
+Render was chosen for backend hosting due to its free tier plan, much like Netlify. However, unlike Netlify, Render allows CI/CD integration even with private GitHub repositories. Once linked, it automatically detects changes pushed to the main branch and triggers a rebuild and redeploy, removing the need for any manual deployment configuration. Since the backend is built with Spring Boot (Java), Render did not offer a built-in Java environment like it does for Node.js or Python. Thus, we leveraged Render’s Docker support by writing a custom Dockerfile which performs a multi-stage build: it first compiles the application using Maven, then runs the .jar in a OpenJDK 17 environment and sets up basic runtime environment variables.
 
 ## MongoDB Atlas (Database)
 
